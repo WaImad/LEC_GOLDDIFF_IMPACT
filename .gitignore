@@ -1,0 +1,15 @@
+# Données (à télécharger, voir README)
+data/
+
+# Environnement Python
+.venv/
+__pycache__/
+
+# Jupyter
+.ipynb_checkpoints/
+*_backup.ipynb
+
+# Éditeur et système
+.vscode/
+.DS_Store
+Thumbs.db
