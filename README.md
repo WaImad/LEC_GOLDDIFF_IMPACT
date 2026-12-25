@@ -4,6 +4,8 @@ Analyse de la saison 2026 de LEC (League of Legends). À partir de l'écart d'or
 
 **[Voir l'analyse complète](notebooks/pred_KC_results.ipynb)**
 
+Un second notebook cherche à [prédire le vainqueur avant le début de la partie](#prédire-le-vainqueur-avant-la-partie), sur toutes les ligues.
+
 ## Résultats
 
 ### L'or à 15 minutes suffit-il à prédire le vainqueur ?
@@ -47,6 +49,27 @@ La mid et la jungle, même si les cinq postes sont en retard.
 
 Les résultats contre G2 en playoffs reposent sur 20 parties seulement : ils décrivent la saison 2026, mais ne suffisent pas à prédire les prochains matchs. Le modèle ne tient pas compte du niveau des équipes, des champions ni des objectifs. Les autres limites sont détaillées à la fin du notebook.
 
+## Prédire le vainqueur avant la partie
+
+**[Voir le notebook](notebooks/02_pred_winner.ipynb)**
+
+Le modèle n'utilise que les matchs précédents : un score Elo, qui mesure le niveau de chaque équipe et de sa région, et les statistiques moyennes des 10 dernières parties. Il est testé sur les 1 907 parties les plus récentes, qu'il n'a pas vues pendant l'entraînement.
+
+| Modèle | Bonnes prédictions | Log-loss (plus bas = mieux) |
+|---|---|---|
+| Toujours le côté bleu | 53 % | 0,692 |
+| Forme récente seule | 59 % | 0,662 |
+| Elo seul | 65 % | 0,625 |
+| Elo + statistiques (LASSO) | **66 %** | **0,617** |
+
+L'Elo fait l'essentiel du travail : les statistiques récentes n'apportent qu'un petit gain.
+
+**Limites**
+
+- **En LEC, rien ne montre encore que le modèle fonctionne :** il a 55 % de bonnes prédictions, sur 67 parties de test seulement.
+- La région de chaque équipe est déterminée sur toute l'année 2026, donc en partie avec des matchs postérieurs à ceux prédits.
+- Le modèle ne voit ni les changements de joueurs, ni la draft.
+
 ## Relancer l'analyse
 
 Le projet a été testé avec Python 3.12.
@@ -57,7 +80,7 @@ Le projet a été testé avec Python 3.12.
    pip install -r requirements.txt
    ```
 
-2. Ouvrir `notebooks/pred_KC_results.ipynb` dans VS Code ou Jupyter, puis exécuter toutes les cellules.
+2. Ouvrir l'un des deux notebooks du dossier `notebooks/` dans VS Code ou Jupyter, puis exécuter toutes les cellules.
 
 Au premier lancement, le notebook télécharge les données 2026 (environ 80 Mo) depuis le [Google Drive d'Oracle's Elixir](https://drive.google.com/drive/folders/1gLSw0RLjBbtaNy0dgnGQDAZOHIgCe-HH).
 
